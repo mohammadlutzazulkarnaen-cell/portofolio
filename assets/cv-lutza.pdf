@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>
+endobj
+7 0 obj
+<< /Length 2562 >>
+stream
+BT /F2 30 Tf 60 772 Td (LUTZA) Tj ET
+BT /F3 11.5 Tf 60 748 Td (Creative developer & technology enthusiast) Tj ET
+q 0.62 G 0.7 w 60 730 m 535 730 l S Q
+BT /F1 9.5 Tf 60 706 Td (hello@lutza.dev   ·   Jakarta, Indonesia   ·   github.com/lutza) Tj ET
+BT /F1 9.5 Tf 60 690 Td (This is a placeholder CV  replace it with your own PDF.) Tj ET
+BT /F2 8.5 Tf 2 Tc 60 656 Td (PROFILE) Tj ET
+q 0.82 G 0.7 w 60 648 m 535 648 l S Q
+BT /F1 10 Tf 60 632 Td (Creative developer working between editorial typography and frontend engineering.) Tj ET
+BT /F1 10 Tf 60 618 Td (Designs and builds calm, considered interfaces: clear hierarchies, restrained motion,) Tj ET
+BT /F1 10 Tf 60 604 Td (and code that is easy to maintain. Comfortable owning a project from sketch to ship.) Tj ET
+BT /F2 8.5 Tf 2 Tc 60 570 Td (EXPERIENCE) Tj ET
+q 0.82 G 0.7 w 60 562 m 535 562 l S Q
+BT /F2 9.5 Tf 60 544 Td (2024  Now) Tj ET
+BT /F1 10.5 Tf 160 544 Td (Creative developer  independent practice) Tj ET
+BT /F1 9.5 Tf 160 529 Td (Editorial sites and product interfaces for founders, studios and small teams.) Tj ET
+BT /F1 9.5 Tf 160 515 Td (Direct collaboration from research to release.) Tj ET
+BT /F2 9.5 Tf 60 489 Td (2023  2024) Tj ET
+BT /F1 10.5 Tf 160 489 Td (Frontend developer  Studio Nine) Tj ET
+BT /F1 9.5 Tf 160 474 Td (Shipped design-system components across four client products; standardised) Tj ET
+BT /F1 9.5 Tf 160 460 Td (motion and spacing tokens.) Tj ET
+BT /F2 9.5 Tf 60 434 Td (2022  2023) Tj ET
+BT /F1 10.5 Tf 160 434 Td (UI designer  freelance) Tj ET
+BT /F1 9.5 Tf 160 419 Td (Identity and interface work for cafés, a small publisher and two early-stage apps.) Tj ET
+BT /F2 8.5 Tf 2 Tc 60 388 Td (EDUCATION) Tj ET
+q 0.82 G 0.7 w 60 380 m 535 380 l S Q
+BT /F2 9.5 Tf 60 362 Td (2019  2022) Tj ET
+BT /F1 10.5 Tf 160 362 Td (B.Sc. Informatics  Universitas Indonesia) Tj ET
+BT /F1 9.5 Tf 160 347 Td (Humancomputer interaction and typography; final project on long-form reading interfaces.) Tj ET
+BT /F2 8.5 Tf 2 Tc 60 312 Td (SKILLS) Tj ET
+q 0.82 G 0.7 w 60 304 m 535 304 l S Q
+BT /F1 9.5 Tf 60 286 Td (Interface) Tj ET
+BT /F1 10 Tf 200 286 Td (HTML & CSS architecture, JavaScript / TypeScript, React, accessibility) Tj ET
+BT /F1 9.5 Tf 60 270 Td (Design) Tj ET
+BT /F1 10 Tf 200 270 Td (Typography, layout, design systems, Figma, interaction & motion) Tj ET
+BT /F1 9.5 Tf 60 254 Td (Workflow) Tj ET
+BT /F1 10 Tf 200 254 Td (Git, Vite, Node, performance budgets, testing habits) Tj ET
+q 0.82 G 0.7 w 60 96 m 535 96 l S Q
+BT /F1 8.5 Tf 60 78 Td (Portfolio  lutza.dev) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000267 00000 n 
+0000000339 00000 n 
+0000000410 00000 n 
+0000000483 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3097
+%%EOF

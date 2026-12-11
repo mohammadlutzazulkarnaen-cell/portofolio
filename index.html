@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lutza — Pengembang Kreatif &amp; Penggemar Teknologi</title>
+  <meta name="description" content="Portofolio Lutza — pengembang kreatif dan penggemar teknologi yang merancang karya digital tenang dan terencana dengan tipografi editorial serta gerak yang terkendali.">
+  <meta name="theme-color" content="#f3f0ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%2315130f'/%3E%3Ctext%20x='32'%20y='47'%20font-family='Times%20New%20Roman,serif'%20font-size='42'%20font-style='italic'%20fill='%23f3f0ea'%20text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+  <script>
+    document.documentElement.classList.add('js');
+    // theme before first paint: saved choice, otherwise the system preference
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('lutza-theme'); } catch (e) {}
+      document.documentElement.dataset.theme = stored === 'dark' ? 'dark' : 'light';
+    })();
+    // safety net: if the interaction script never initialises, still show the content
+    setTimeout(function () {
+      if (document.documentElement.dataset.app) return;
+      document.body.classList.add('is-loaded');
+      var els = document.querySelectorAll('[data-reveal]');
+      for (var i = 0; i < els.length; i++) els[i].classList.add('is-in');
+    }, 2500);
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=4">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Ganti ke mode gelap">
+    <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6Z"/></svg>
+    <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+    <span class="theme-toggle__label">Gelap</span>
+  </button>
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__ring"></span>
+    <span class="cursor__dot"></span>
+  </div>
+
+  <a class="skip" href="#main">Langsung ke konten</a>
+
+  <!-- ══════════ Radial sidebar navigation (desktop) ══════════ -->
+  <nav class="rail" id="rail" aria-label="Navigasi utama">
+    <span class="rail__brand" aria-hidden="true">Lutza&nbsp;©</span>
+
+    <button class="rail__hub" id="railToggle" type="button" aria-expanded="false" aria-controls="railItems" aria-label="Buka menu radial">
+      <span class="rail__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="rail__hub-label" aria-hidden="true"><span class="rail__hub-open">Menu</span><span class="rail__hub-close">Tutup</span></span>
+    </button>
+
+    <div class="rail__orbit" aria-hidden="true">
+      <span class="rail__orbit-ring"></span>
+      <span class="rail__orbit-ring rail__orbit-ring--sm"></span>
+    </div>
+
+    <ul class="rail__items" id="railItems">
+      <li class="rail__item" style="--i:0"><a class="rail__link" href="#home"><span class="rail__node">01</span><span class="rail__label">Beranda</span></a></li>
+      <li class="rail__item" style="--i:1"><a class="rail__link" href="#about"><span class="rail__node">02</span><span class="rail__label">Tentang</span></a></li>
+      <li class="rail__item" style="--i:2"><a class="rail__link" href="#projects"><span class="rail__node">03</span><span class="rail__label">Proyek</span></a></li>
+      <li class="rail__item" style="--i:3"><a class="rail__link" href="#skills"><span class="rail__node">04</span><span class="rail__label">Keahlian</span></a></li>
+      <li class="rail__item" style="--i:4"><a class="rail__link" href="#experience"><span class="rail__node">05</span><span class="rail__label">Pengalaman</span></a></li>
+      <li class="rail__item" style="--i:5"><a class="rail__link" href="#contact"><span class="rail__node">06</span><span class="rail__label">Kontak</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════ Mobile top bar + menu ══════════ -->
+  <header class="topbar">
+    <a class="topbar__brand" href="#home">Lutza<span>©</span></a>
+    <button class="topbar__btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="topbar__btn-label">Menu</span>
+      <span class="topbar__btn-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu seluler" aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <ul class="mobile-menu__list">
+        <li><a href="#home"><span>01</span>Beranda</a></li>
+        <li><a href="#about"><span>02</span>Tentang</a></li>
+        <li><a href="#projects"><span>03</span>Proyek</a></li>
+        <li><a href="#skills"><span>04</span>Keahlian</a></li>
+        <li><a href="#experience"><span>05</span>Pengalaman</a></li>
+        <li><a href="#contact"><span>06</span>Kontak</a></li>
+      </ul>
+      <div class="mobile-menu__foot">
+        <a href="mailto:hello@lutza.dev">hello@lutza.dev</a>
+        <p>Jakarta, Indonesia — tersedia untuk proyek pilihan.</p>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ══════════ Hero ══════════ -->
+    <section class="hero" id="home">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span>Portofolio — <em>2026</em></p>
+
+          <h1 class="hero__title">
+            <span class="line" style="--i:0"><span>Halo, <em>saya</em></span></span>
+            <span class="line line--xl" style="--i:1"><span>Lutza<span class="accent-dot">.</span></span></span>
+            <span class="line line--sm" style="--i:2"><span><em>pengembang</em> <span class="outline">kreatif</span></span></span>
+            <span class="line line--sm" style="--i:3"><span><em>&amp; penggemar</em> teknologi</span></span>
+          </h1>
+
+          <p class="hero__lede" data-reveal style="--d:.15s">
+            Saya merancang dan membangun pengalaman digital yang tenang dan terencana —
+            tempat tipografi editorial, gerak, dan kode bertemu. Kini berfokus pada
+            antarmuka yang terasa wajar, bukan sekadar dekoratif.
+          </p>
+
+          <div class="hero__actions" data-reveal style="--d:.25s">
+            <a class="btn btn--solid" href="#projects"><span>Jelajahi karya saya</span><i aria-hidden="true">↗</i></a>
+            <a class="btn btn--ghost" href="assets/cv-lutza.pdf" download><span>Unduh CV</span><i aria-hidden="true">↓</i></a>
+          </div>
+        </div>
+
+        <div class="hero__figure" data-reveal style="--d:.35s">
+          <figure class="portrait">
+            <img src="assets/portrait.webp" alt="Mirror self portrait of Lutza in a gym" width="623" height="1169">
+            <figcaption><span>Gbr. 01</span>Potret diri, 2026</figcaption>
+          </figure>
+          <p class="hero__badge">Terbuka untuk<br><em>freelance</em></p>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__meta">
+          <span>Jakarta, ID</span>
+          <span aria-hidden="true">·</span>
+          <span>Pengembang kreatif</span>
+          <span aria-hidden="true">·</span>
+          <span>Tersedia Q1 2026</span>
+        </p>
+        <a class="scroll-cue" href="#about">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          Gulir untuk menjelajah
+        </a>
+      </div>
+    </section>
+
+    <!-- ══════════ About ══════════ -->
+    <section class="section about" id="about">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span>Tentang</p>
+        <h2 class="section__title" data-reveal style="--d:.05s">
+          Merancang dengan <em>kendali</em>,<br>
+          membangun dengan <em class="accent">niat</em>.
+        </h2>
+      </header>
+
+      <div class="about__grid">
+        <figure class="about__figure" data-reveal>
+          <img src="assets/portrait.webp" alt="Portrait of Lutza" width="623" height="1169">
+          <figcaption><span>Detail</span>Potret, 2026</figcaption>
+        </figure>
+
+        <div class="about__body">
+          <p class="about__lead" data-reveal>
+            Saya pengembang kreatif yang memperlakukan browser sebagai kanvas —
+            tipografi, sistem, dan gerak dengan porsi yang seimbang.
+          </p>
+          <p data-reveal style="--d:.05s">
+            Karya saya berada di antara desain dan rekayasa: tata letak dibuat sketsa
+            tangan, lalu dibangun dalam kode dengan perhatian yang sama. Sebagian besar
+            hari berarti CSS yang cermat, sedikit React, dan minat keras kepala pada
+            bagaimana huruf berperilaku di setiap ukuran.
+          </p>
+          <p data-reveal style="--d:.1s">
+            Saya peduli pada kendali — lebih sedikit elemen, spasi yang lebih baik,
+            gerak yang menjelaskan bukan menghias. Tujuannya adalah karya yang terasa
+            tenang pada pandangan pertama dan presisi pada pandangan kedua.
+          </p>
+
+          <dl class="about__meta" data-reveal style="--d:.15s">
+            <div><dt>Fokus</dt><dd>Desain antarmuka &amp; produk, rekayasa frontend</dd></div>
+            <div><dt>Minat</dt><dd>Tipografi editorial, desain komputasional, fotografi</dd></div>
+            <div><dt>Tujuan</dt><dd>Membangun produk digital dengan sudut pandang yang khas</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="stats" data-reveal>
+        <div class="stat"><span class="stat__num" data-count="4" data-suffix="+">0</span><span class="stat__label">Tahun berkarya</span></div>
+        <div class="stat"><span class="stat__num" data-count="18">0</span><span class="stat__label">Proyek dirilis</span></div>
+        <div class="stat"><span class="stat__num" data-count="9">0</span><span class="stat__label">Kolaborasi klien</span></div>
+        <div class="stat"><span class="stat__num" data-count="12">0</span><span class="stat__label">Penghargaan &amp; liputan</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════ Projects ══════════ -->
+    <section class="section projects" id="projects">
+      <header class="section__head section__head--split">
+        <div>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span>Karya pilihan</p>
+          <h2 class="section__title" data-reveal style="--d:.05s">Karya yang layak<br>dibaca <em>tenang</em>.</h2>
+        </div>
+        <p class="section__note" data-reveal style="--d:.1s">
+          Empat proyek terbaru, dipilih karena pemikirannya — bukan ukuran timnya.
+          2026.
+        </p>
+      </header>
+
+      <div class="projects__grid">
+        <article class="project project--wide" data-reveal>
+          <a class="project__media" href="https://mohammadlutzazulkarnaen-cell.github.io/kireai/#/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs KirAI">
+            <img src="assets/work-kireai.png" alt="Tampilan aplikasi KirAI di layar desktop" width="1264" height="800">
+            <span class="project__veil" aria-hidden="true"></span>
+            <span class="project__cta" aria-hidden="true">Lihat<br>proyek <i>↗</i></span>
+          </a>
+          <div class="project__meta"><span>2026</span><span>Aplikasi web · Deteksi AI</span></div>
+          <h3 class="project__title">KirAI — cek apakah pekerjaanmu ada campur tangan AI</h3>
+          <p class="project__desc">
+            KirAI merupakan sebuah aplikasi berbasis website yang dikembangkan untuk
+            membantu pengguna mendeteksi kemungkinan penggunaan Artificial Intelligence
+            (AI) dalam pembuatan konten tulisan. Aplikasi ini menyediakan fitur analisis
+            konten dan dokumen untuk memberikan gambaran mengenai karakteristik tulisan
+            yang diperiksa. Selain itu, KirAI juga menyediakan dashboard dan rekomendasi
+            yang bertujuan memudahkan pengguna dalam memahami hasil analisis. Dengan
+            adanya aplikasi ini, diharapkan pengguna dapat lebih bijak dalam menggunakan
+            teknologi AI serta meningkatkan kesadaran terhadap keaslian suatu informasi.
+          </p>
+          <ul class="tags"><li>Aplikasi web</li><li>Analisis konten</li><li>Dashboard</li></ul>
+        </article>
+
+        <article class="project" data-reveal style="--d:.08s">
+          <a class="project__media" href="https://greenvault-lyuge3-preview.freebuff.site/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs GreenVault">
+            <img src="assets/work-greenvault.webp" alt="Ilustrasi terminal GreenVault berupa potret dengan burung hijau" width="1254" height="1254">
+            <span class="project__veil" aria-hidden="true"></span>
+            <span class="project__cta" aria-hidden="true">Lihat<br>proyek <i>↗</i></span>
+          </a>
+          <div class="project__meta"><span>2026</span><span>Arsip digital · Aplikasi web</span></div>
+          <h3 class="project__title">GreenVault — arsip pribadi layaknya sistem terminal</h3>
+          <p class="project__desc">
+            GreenVault merupakan sebuah website yang berfungsi sebagai Private Digital
+            Archive (Arsip Digital Pribadi), yaitu platform untuk menyimpan, mengelola,
+            dan mengorganisasi berbagai informasi atau dokumen digital secara pribadi.
+          </p>
+          <ul class="tags"><li>Arsip digital</li><li>Terminal UI</li><li>Manajemen dokumen</li></ul>
+        </article>
+
+        <article class="project" data-reveal style="--d:.2s">
+          <a class="project__media" href="https://rangkuman-belajar-hgre0e.freebuff.site/" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Pahamin">
+            <img src="assets/work-pahamin.webp" alt="Tampilan aplikasi Pahamin di layar desktop" width="1562" height="939">
+            <span class="project__veil" aria-hidden="true"></span>
+            <span class="project__cta" aria-hidden="true">Lihat<br>proyek <i>↗</i></span>
+          </a>
+          <div class="project__meta"><span>2026</span><span>Aplikasi web · Ringkasan belajar</span></div>
+          <h3 class="project__title">Pahamin</h3>
+          <p class="project__desc">
+            Pahamin merupakan aplikasi berbasis website yang dikembangkan untuk membantu
+            pengguna dalam memahami materi pembelajaran secara lebih efektif dan efisien.
+            Website ini mengusung konsep penyederhanaan materi melalui rangkuman yang
+            ringkas dan terstruktur sehingga pengguna dapat lebih mudah menemukan
+            informasi penting dari suatu materi. Dengan adanya platform ini, proses belajar
+            mandiri diharapkan menjadi lebih praktis, terarah, dan mudah dipahami.
+          </p>
+          <ul class="tags"><li>Aplikasi web</li><li>Ringkasan materi</li><li>Belajar mandiri</li></ul>
+        </article>
+
+        <article class="project project--wide" data-reveal style="--d:.26s">
+          <a class="project__media" href="https://kira-green-iota.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Buka situs KIRA">
+            <img src="assets/work-kira.webp" alt="Tampilan dashboard KIRA, asisten AI desktop, di layar desktop" width="1600" height="837">
+            <span class="project__veil" aria-hidden="true"></span>
+            <span class="project__cta" aria-hidden="true">Lihat<br>proyek <i>↗</i></span>
+          </a>
+          <div class="project__meta"><span>2026</span><span>Aplikasi web · Asisten AI</span></div>
+          <h3 class="project__title">Kira — Asisten AI Desktop</h3>
+          <p class="project__desc">
+            KIRA (Your Personal AI Desktop Assistant) adalah sebuah web application
+            berbasis kecerdasan buatan (AI) yang dirancang untuk menjadi asisten pribadi
+            dalam mengendalikan laptop melalui perintah suara maupun teks. Dengan
+            mengintegrasikan website dan Desktop Agent, KIRA memungkinkan pengguna
+            berinteraksi dengan laptop secara lebih praktis, natural, dan otomatis tanpa
+            harus selalu menggunakan keyboard atau mouse.
+          </p>
+          <p class="project__desc">
+            KIRA menggunakan teknologi Voice Recognition untuk mengenali perintah suara,
+            AI Engine untuk memahami maksud instruksi pengguna, serta Desktop Agent untuk
+            menerjemahkan instruksi tersebut menjadi tindakan nyata pada sistem operasi
+            Windows. Pengguna cukup mengucapkan “Hello Kira” sebagai kata pemicu (wake
+            word), kemudian memberikan perintah seperti membuka aplikasi, menjalankan
+            browser Brave, mengakses folder, mengatur volume, mengambil screenshot, hingga
+            menjalankan berbagai fungsi Windows lainnya.
+          </p>
+          <p class="project__desc">
+            Selain menjalankan perintah, KIRA juga dilengkapi kemampuan interaksi dua arah
+            melalui respons suara dan teks sehingga pengguna dapat mengetahui status serta
+            hasil dari setiap instruksi yang diberikan. Dengan dukungan pemahaman bahasa
+            natural, pengguna tidak harus menghafalkan format perintah tertentu karena KIRA
+            dirancang untuk memahami instruksi sehari-hari dalam bahasa Indonesia maupun
+            bahasa Inggris.
+          </p>
+          <ul class="tags"><li>Aplikasi web</li><li>Voice recognition</li><li>Desktop agent</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ Skills ══════════ -->
+    <section class="section skills" id="skills">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span>Kemampuan</p>
+        <h2 class="section__title" data-reveal style="--d:.05s">Perangkat kerja kecil yang <em>tajam</em>.</h2>
+      </header>
+
+      <div class="skills__grid">
+        <article class="skill-card" data-reveal>
+          <h3 class="skill-card__title">Antarmuka &amp; kode</h3>
+          <ul class="skill-card__list">
+            <li><span>Arsitektur HTML &amp; CSS</span><span class="bar"><i style="--w:95%"></i></span><em>95</em></li>
+            <li><span>JavaScript / TypeScript</span><span class="bar"><i style="--w:88%"></i></span><em>88</em></li>
+            <li><span>React &amp; sistem komponen</span><span class="bar"><i style="--w:86%"></i></span><em>86</em></li>
+            <li><span>Aksesibilitas &amp; semantik</span><span class="bar"><i style="--w:80%"></i></span><em>80</em></li>
+          </ul>
+        </article>
+
+        <article class="skill-card" data-reveal style="--d:.06s">
+          <h3 class="skill-card__title">Keahlian desain</h3>
+          <ul class="skill-card__list">
+            <li><span>Tipografi &amp; tata letak</span><span class="bar"><i style="--w:92%"></i></span><em>92</em></li>
+            <li><span>Figma &amp; prototipe</span><span class="bar"><i style="--w:90%"></i></span><em>90</em></li>
+            <li><span>Sistem desain</span><span class="bar"><i style="--w:84%"></i></span><em>84</em></li>
+            <li><span>Gerak &amp; interaksi</span><span class="bar"><i style="--w:82%"></i></span><em>82</em></li>
+          </ul>
+        </article>
+
+        <article class="skill-card" data-reveal style="--d:.12s">
+          <h3 class="skill-card__title">Alat &amp; alur kerja</h3>
+          <ul class="skill-card__list">
+            <li><span>Git &amp; kolaborasi</span><span class="bar"><i style="--w:88%"></i></span><em>88</em></li>
+            <li><span>Vite, Node, perkakas build</span><span class="bar"><i style="--w:82%"></i></span><em>82</em></li>
+            <li><span>Kebiasaan pengujian &amp; QA</span><span class="bar"><i style="--w:74%"></i></span><em>74</em></li>
+            <li><span>Anggaran performa</span><span class="bar"><i style="--w:78%"></i></span><em>78</em></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ Experience ══════════ -->
+    <section class="section experience" id="experience">
+      <header class="section__head section__head--split">
+        <div>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span>Jejak</p>
+          <h2 class="section__title" data-reveal style="--d:.05s">Sejarah singkat<br>dalam <em>menciptakan</em>.</h2>
+        </div>
+        <p class="section__note" data-reveal style="--d:.1s">
+          Pendidikan, tahun-tahun freelance, dan tim yang membentuk cara saya bekerja.
+          Detail tersedia atas permintaan.
+        </p>
+      </header>
+
+      <ol class="timeline">
+        <li class="entry" data-reveal>
+          <p class="entry__date">2024 — Now</p>
+          <div class="entry__body">
+            <h3>Pengembang kreatif <em>· praktik independen</em></h3>
+            <p>Merancang dan membangun situs editorial serta antarmuka produk untuk founder, studio, dan tim kecil. Kolaborasi langsung, tanpa lapisan perantara.</p>
+            <ul class="tags"><li>Product</li><li>Frontend</li><li>Art direction</li></ul>
+          </div>
+        </li>
+        <li class="entry" data-reveal style="--d:.05s">
+          <p class="entry__date">2023 — 2024</p>
+          <div class="entry__body">
+            <h3>Pengembang frontend <em>· Studio Nine</em></h3>
+            <p>Merilis komponen design system yang dipakai di empat produk klien, memangkas waktu build UI sekitar setengahnya, dan menyeragamkan token gerak.</p>
+            <ul class="tags"><li>React</li><li>Design system</li><li>Accessibility</li></ul>
+          </div>
+        </li>
+        <li class="entry" data-reveal style="--d:.1s">
+          <p class="entry__date">2022 — 2023</p>
+          <div class="entry__body">
+            <h3>Desainer UI <em>· freelance</em></h3>
+            <p>Karya identitas dan antarmuka untuk kafe, sebuah penerbit kecil, dan dua aplikasi tahap awal — belajar mempertahankan ruang kosong di ruangan yang menginginkan lebih banyak.</p>
+            <ul class="tags"><li>Figma</li><li>Identity</li><li>Prototyping</li></ul>
+          </div>
+        </li>
+        <li class="entry" data-reveal style="--d:.15s">
+          <p class="entry__date">2019 — 2022</p>
+          <div class="entry__body">
+            <h3>S1 Informatika <em>· Universitas Indonesia</em></h3>
+            <p>Fokus pada interaksi manusia–komputer dan tipografi. Proyek akhir: antarmuka bacaan untuk teks akademik panjang.</p>
+            <ul class="tags"><li>HCI</li><li>Typography</li><li>Research</li></ul>
+          </div>
+        </li>
+        <li class="entry" data-reveal style="--d:.2s">
+          <p class="entry__date">2021</p>
+          <div class="entry__body">
+            <h3>Penghargaan <em>· student design award</em></h3>
+            <p>Terpilih di antara dua belas finalis nasional untuk situs editorial eksperimental yang dibangun di sekitar satu typeface.</p>
+            <ul class="tags"><li>Award</li><li>Editorial</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ══════════ Contact ══════════ -->
+    <section class="section contact" id="contact">
+      <header class="contact__head">
+        <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__num">05</span>Kontak</p>
+        <h2 class="contact__title" data-reveal style="--d:.05s">
+          Mari ciptakan<br>sesuatu yang <em>berarti</em>.
+        </h2>
+        <p class="contact__lede" data-reveal style="--d:.1s">
+          Situs baru, produk yang butuh sudut pandang, atau percakapan tentang
+          tipografi — saya membaca semuanya.
+        </p>
+      </header>
+
+      <div class="contact__grid">
+        <form class="form" id="contactForm" novalidate data-reveal>
+          <div class="field">
+            <label for="name">Nama</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nama Anda">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="anda@studio.com">
+          </div>
+          <div class="field field--full">
+            <label for="subject">Subjek</label>
+            <input id="subject" name="subject" type="text" placeholder="Ini tentang apa?">
+          </div>
+          <div class="field field--full">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Ceritakan sedikit tentang proyeknya."></textarea>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--light" type="submit"><span>Kirim pesan</span><i aria-hidden="true">↗</i></button>
+            <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside class="contact__aside" data-reveal style="--d:.1s">
+          <div class="contact__block">
+            <h3>Email</h3>
+            <a class="contact__mail" href="mailto:hello@lutza.dev">hello@lutza.dev</a>
+          </div>
+          <div class="contact__block">
+            <h3>Di tempat lain</h3>
+            <ul class="socials">
+              <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub <i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance <i aria-hidden="true">↗</i></a></li>
+            </ul>
+          </div>
+          <div class="contact__block contact__block--quiet">
+            <h3>Studio</h3>
+            <p>Jakarta, Indonesia<br>Bekerja di GMT+7 — fleksibel untuk sesi bersama.</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <p>© <span id="year">2026</span> Lutza — disetel dalam Times New Roman, dibangun dengan kendali.</p>
+        <a class="footer__top" href="#home">Kembali ke atas ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js?v=4"></script>
+</body>
+</html>
